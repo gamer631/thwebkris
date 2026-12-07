@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AudioLines, AudioOff } from "lucide-react";
+import { AudioLines, VolumeX } from "lucide-react";
 
 export function SoundReactive() {
   const [enabled, setEnabled] = useState(false);
@@ -57,7 +57,7 @@ export function SoundReactive() {
       <div className={`sound-visualizer ${enabled ? "is-active" : ""}`} aria-label={enabled ? "Microphone audio level visualizer" : "Visualizer inactive"}>
         {Array.from({ length: 24 }, (_, index) => <span key={index} style={{ transform: `scaleY(${enabled ? Math.max(.08, level * (1 + Math.sin(index * .72) * .7) * 8) : .08})` }} />)}
       </div>
-      <button className="sound-toggle" type="button" onClick={() => void toggle()}>{enabled ? <AudioOff size={16} /> : <AudioLines size={16} />}{enabled ? "Disable microphone" : "Enable sound interaction"}</button>
+      <button className="sound-toggle" type="button" onClick={() => void toggle()}>{enabled ? <VolumeX size={16} /> : <AudioLines size={16} />}{enabled ? "Disable microphone" : "Enable sound interaction"}</button>
       {unavailable && <p className="sound-error" role="status">Microphone permission was unavailable or denied. The rest of the portfolio works normally.</p>}
     </div>
   );
