@@ -127,4 +127,4 @@ docs/
 
 ## Status
 
-Architecture documented. Sprint 001 implementation is the next delivery step. A sprint is not marked complete until code and verification evidence are available.
+Sprint 001 foundation and Sprint 002 cinematic hero implementation are committed on the development branch. CI and preview review remain release gates.
