@@ -16,6 +16,8 @@ export function InteractiveCursor() {
       gsap.to(cursor, {
         x: event.clientX,
         y: event.clientY,
+        xPercent: -50,
+        yPercent: -50,
         duration: 0.32,
         ease: "power3.out",
         overwrite: true,
