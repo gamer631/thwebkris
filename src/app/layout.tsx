@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { BackgroundVideo } from "@/components/background-video";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -39,7 +40,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <BackgroundVideo />
+        {children}
+      </body>
     </html>
   );
 }
