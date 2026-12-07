@@ -3,22 +3,22 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Krish Raut — Creative Developer",
-    template: "%s — Krish Raut",
+    default: "Pujan Raut — Creative Developer",
+    template: "%s — Pujan Raut",
   },
   description:
-    "The portfolio of Krish Raut — exploring software engineering, creative development and interactive technology.",
-  applicationName: "Krish Raut Portfolio",
+    "The portfolio of Pujan Raut — exploring software engineering, creative development and interactive technology.",
+  applicationName: "Pujan Raut Portfolio",
   openGraph: {
     type: "website",
-    title: "Krish Raut — Creative Developer",
+    title: "Pujan Raut — Creative Developer",
     description:
       "Digital experiences at the intersection of software, design and emerging technology.",
-    siteName: "Krish Raut",
+    siteName: "Pujan Raut",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Krish Raut — Creative Developer",
+    title: "Pujan Raut — Creative Developer",
     description: "Software, design and interactive technology.",
   },
   robots: {
