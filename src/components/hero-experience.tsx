@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, MeshDistortMaterial, Sphere } from "@react-three/drei";
+import { Float, MeshDistortMaterial, Sphere, Stars } from "@react-three/drei";
 import { useRef } from "react";
 import type { Mesh } from "three";
 
@@ -46,6 +46,7 @@ export function HeroExperience() {
         gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
         fallback={<div className="hero-art-fallback" />}
       >
+        <Stars radius={7} depth={2.5} count={260} factor={2.2} saturation={0.25} fade speed={0.35} />
         <ambientLight intensity={1.15} />
         <directionalLight position={[3, 4, 5]} intensity={2.4} color="#dce5ff" />
         <pointLight position={[-3, -2, 1]} intensity={3.5} color="#7c4dff" />
