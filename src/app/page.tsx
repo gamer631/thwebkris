@@ -15,7 +15,6 @@ export default function HomePage() {
     <>
       <MotionSystem />
       <InteractiveCursor />
-    <>
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader />
 
