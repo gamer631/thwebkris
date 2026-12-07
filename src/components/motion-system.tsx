@@ -70,7 +70,26 @@ export function MotionSystem() {
       });
     });
 
-    return () => context.revert();
+    const magneticCleanups = gsap.utils.toArray<HTMLElement>(".contact-cta, .round-link, .circle-arrow").map((element) => {
+      const move = (event: PointerEvent) => {
+        const bounds = element.getBoundingClientRect();
+        const dx = event.clientX - (bounds.left + bounds.width / 2);
+        const dy = event.clientY - (bounds.top + bounds.height / 2);
+        gsap.to(element, { x: dx * 0.16, y: dy * 0.16, duration: 0.28, ease: "power3.out", overwrite: true });
+      };
+      const reset = () => gsap.to(element, { x: 0, y: 0, duration: 0.55, ease: "elastic.out(1, 0.45)" });
+      element.addEventListener("pointermove", move);
+      element.addEventListener("pointerleave", reset);
+      return () => {
+        element.removeEventListener("pointermove", move);
+        element.removeEventListener("pointerleave", reset);
+      };
+    });
+
+    return () => {
+      magneticCleanups.forEach((cleanup) => cleanup());
+      context.revert();
+    };
   }, []);
 
   return null;
