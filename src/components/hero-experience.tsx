@@ -6,7 +6,7 @@ import { useRef } from "react";
 import type { Mesh } from "three";
 
 function DigitalMatter() {
-  const mesh = useRef<Mesh>(null);
+  const mesh = useRef<Mesh | null>(null);
 
   useFrame((state, delta) => {
     if (!mesh.current) return;
