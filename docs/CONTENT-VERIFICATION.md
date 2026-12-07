@@ -3,7 +3,7 @@
 Only publish claims supported by the user's supplied information or public project evidence.
 
 ## Confirmed identity details
-- Name: Krish Raut
+- Name: Pujan Raut
 - Location: Nepal
 - Public GitHub profile: https://github.com/gamer631
 
