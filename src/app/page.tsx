@@ -4,9 +4,18 @@ import { SectionHeading } from "@/components/section-heading";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { skillGroups } from "@/data/skills";
+import { HeroExperience } from "@/components/hero-experience";
+import { MotionSystem } from "@/components/motion-system";
+import { InteractiveCursor } from "@/components/interactive-cursor";
 
 export default function HomePage() {
+  const [firstName, lastName] = profile.name.split(" ");
+
   return (
+    <>
+      <MotionSystem />
+      <InteractiveCursor />
+    <>
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader />
@@ -21,8 +30,8 @@ export default function HomePage() {
           <div className="hero-content">
             <p className="eyebrow hero-kicker">DESIGNING WHAT&apos;S NEXT</p>
             <h1 id="hero-title">
-              KRISH
-              <span className="hero-second-line">RAUT<span className="hero-period">.</span></span>
+              <span className="hero-name-mask"><span className="hero-name-line">{firstName?.toUpperCase()}</span></span>
+              <span className="hero-second-line hero-name-mask"><span className="hero-name-line">{lastName?.toUpperCase()}<span className="hero-period">.</span></span></span>
             </h1>
             <div className="hero-bottom">
               <p className="hero-role">{profile.role}</p>
@@ -33,13 +42,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-art" aria-hidden="true">
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="orbit orbit-three" />
-            <div className="core-shape" />
-            <div className="hero-art-label">DIGITAL<br />MATTER / 001</div>
-          </div>
+          <HeroExperience />
           <div className="hero-footer">
             <span>SCROLL TO EXPLORE</span>
             <span>SOFTWARE · INTERACTION · EXPERIMENTATION</span>
@@ -167,8 +170,8 @@ export default function HomePage() {
       </main>
 
       <footer className="site-footer section-wrap">
-        <a className="footer-brand" href="#top">KR<span>.</span></a>
-        <span>DESIGNED & BUILT BY KRISH RAUT</span>
+        <a className="footer-brand" href="#top">PR<span>.</span></a>
+        <span>DESIGNED & BUILT BY PUJAN RAUT</span>
         <a href="#top">BACK TO TOP ↑</a>
       </footer>
     </>
