@@ -1,6 +1,6 @@
 export const profile = {
-  name: "Krish Raut",
-  shortName: "KR",
+  name: "Pujan Raut",
+  shortName: "PR",
   role: "Creative Developer & Web Engineer",
   location: "Nepal",
   statement:
