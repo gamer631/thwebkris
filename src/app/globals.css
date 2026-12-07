@@ -202,3 +202,68 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-art { width: 78vw; }
   .hero-art canvas { opacity: .82; }
 }
+
+
+/* Cinematic Luffy background — global, responsive, and audio opt-in */
+body { background: transparent; }
+.cinematic-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background: #050817;
+}
+.cinematic-background-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: .58;
+  filter: saturate(.86) contrast(1.08);
+}
+.cinematic-background-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 7, 24, .64) 0%, rgba(4, 7, 25, .48) 42%, rgba(4, 6, 18, .88) 100%),
+    linear-gradient(115deg, rgba(17, 48, 125, .62), rgba(44, 19, 103, .56));
+}
+.background-sound-toggle {
+  position: fixed;
+  right: clamp(16px, 3vw, 38px);
+  bottom: clamp(16px, 3vw, 34px);
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid rgba(192, 204, 255, .3);
+  border-radius: 999px;
+  background: rgba(5, 10, 30, .72);
+  color: #f3f4f8;
+  backdrop-filter: blur(16px);
+  font: 9px var(--font-mono);
+  letter-spacing: .13em;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.background-sound-toggle:hover {
+  transform: translateY(-2px);
+  border-color: rgba(167, 139, 250, .8);
+  background: rgba(25, 27, 75, .88);
+}
+.background-sound-toggle:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 4px;
+}
+@media (max-width: 680px) {
+  .cinematic-background-video { object-position: 56% center; opacity: .48; }
+  .background-sound-toggle { right: 14px; bottom: 14px; min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-background-video { display: none; }
+}
