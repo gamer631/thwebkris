@@ -7,6 +7,9 @@ import { skillGroups } from "@/data/skills";
 import { HeroExperience } from "@/components/hero-experience";
 import { MotionSystem } from "@/components/motion-system";
 import { InteractiveCursor } from "@/components/interactive-cursor";
+import { GitHubActivity } from "@/components/github-activity";
+import { SoundReactive } from "@/components/sound-reactive";
+import { ContactForm } from "@/components/contact-form";
 
 const principles = [
   { number: "01", title: "Curiosity first", copy: "Follow difficult questions. Learn the fundamentals. Keep experimenting." },
@@ -100,14 +103,16 @@ export default function HomePage() {
         <section className="content-section section-wrap github-section" id="github">
           <SectionHeading index="06" eyebrow="OPEN SOURCE / IN PUBLIC" title="Work in the open." />
           <div className="github-panel"><div className="github-icon"><Github size={30} /></div><div><span className="eyebrow">GITHUB / GAMER631</span><h3>Experiments, repositories<br />and things in progress.</h3><p>Follow the code, not just the showcase.</p></div><a className="circle-arrow magnetic" href={profile.github} target="_blank" rel="noreferrer" aria-label="Visit GitHub profile"><ArrowUpRight size={21} /></a></div>
-          <p className="muted-note">Live contribution statistics will be integrated only when they can be fetched and verified reliably.</p>
+          <GitHubActivity />
         </section>
+
+        <section className="content-section section-wrap sound-section" id="sound"><SectionHeading index="08" eyebrow="INTERACTIVE EXPERIMENT" title="A signal you can feel." description="An optional, permission-based audio experiment. Your microphone stays in this browser session." /><SoundReactive /></section>
 
         <section className="contact-section section-wrap" id="contact">
           <span className="eyebrow">07 / HAVE SOMETHING IN MIND?</span>
           <p className="contact-overline">GOOD IDEAS START WITH A CONVERSATION.</p>
           <h2>Let&apos;s make<br /><span>something matter.</span></h2>
-          <div className="contact-bottom"><p>Open to thoughtful collaborations, learning opportunities and interesting technical challenges.</p><a className="contact-cta magnetic" href={profile.github} target="_blank" rel="noreferrer">Connect on GitHub <ArrowUpRight size={18} /></a></div>
+          <div className="contact-bottom"><p>Open to thoughtful collaborations, learning opportunities and interesting technical challenges.</p><div className="contact-form-wrap"><ContactForm /></div></div>
           <span className="contact-watermark">PR.</span>
         </section>
       </main>
