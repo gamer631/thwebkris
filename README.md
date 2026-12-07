@@ -1,10 +1,10 @@
-# Krish Raut — Digital Frontier
+# Pujan Raut — Digital Frontier
 
 An original, motion-led developer portfolio built with Next.js, TypeScript, GSAP, Motion and React Three Fiber. The creative direction takes inspiration from experimental creative-development work without reproducing any reference site's layout, assets, identity or animations.
 
 ## Product direction
 
-- **Identity:** Krish Raut — Creative Developer / Web Engineer
+- **Identity:** Pujan Raut — Creative Developer / Web Engineer
 - **Visual language:** Obsidian black, electric blue and ultraviolet; expressive typography; editorial asymmetry; restrained technical details.
 - **Experience:** Eight connected chapters — Intro, About, Capabilities, Selected Work, Journey, Proof, Open Source and Contact.
 - **Signature concept:** Digital Matter, an original abstract 3D visual system that evolves with interaction and scroll.
@@ -127,4 +127,4 @@ docs/
 
 ## Status
 
-Architecture documented. Sprint 001 implementation is the next delivery step. A sprint is not marked complete until code and verification evidence are available.
+Sprint 001 foundation and Sprint 002 cinematic hero implementation are committed on the development branch. CI and preview review remain release gates.
