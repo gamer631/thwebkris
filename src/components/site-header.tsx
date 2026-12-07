@@ -10,7 +10,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <a className="brand-mark" href="#top" aria-label={`${profile.name}, home`}>
-        <span>KR</span>
+        <span>PR</span>
         <span className="brand-dot" />
       </a>
 
