@@ -1,7 +1,7 @@
 # Design system
 
 ## Brand
-- Name: Krish Raut
+- Name: Pujan Raut
 - Working concept: Digital Frontier
 - Tone: curious, technical, expressive, grounded
 - Avoid: template-like neon overload, copied reference layouts, fake metrics and invented credentials
