@@ -178,3 +178,27 @@ button, a { -webkit-tap-highlight-color: transparent; }
     transition-duration: .01ms !important;
   }
 }
+
+/* Sprint 002 — cinematic motion and WebGL presentation */
+.hero-name-mask { display: block; overflow: hidden; perspective: 900px; }
+.hero-name-line { display: block; transform-origin: 50% 100%; will-change: transform; }
+.hero-art { isolation: isolate; }
+.hero-art canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; z-index: 2; }
+.hero-art-fallback { position: absolute; inset: 0; z-index: 1; }
+.hero-art-label { z-index: 3; }
+.fluid-cursor {
+  position: fixed; top: 0; left: 0; z-index: 100; width: 34px; height: 34px;
+  border: 1px solid rgba(180, 197, 255, .7); border-radius: 50%;
+  pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.75);
+  background: rgba(57, 123, 255, .08); backdrop-filter: blur(3px);
+  mix-blend-mode: screen; transition: opacity .2s, width .2s, height .2s, background .2s;
+}
+.fluid-cursor.is-visible { opacity: 1; }
+.fluid-cursor.is-pressed { width: 54px; height: 54px; background: rgba(167, 139, 250, .22); }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .fluid-cursor { display: none !important; }
+}
+@media (max-width: 680px) {
+  .hero-art { width: 78vw; }
+  .hero-art canvas { opacity: .82; }
+}
