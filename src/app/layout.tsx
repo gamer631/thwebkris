@@ -1,45 +1,37 @@
 import type { Metadata, Viewport } from "next";
+import { MotionEnhancements } from "@/components/motion-enhancements";
 import "./globals.css";
+import "./figma-portfolio.css";
+import "./motion-enhancements.css";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Pujan Raut — Creative Developer",
-    template: "%s — Pujan Raut",
-  },
-  description:
-    "The portfolio of Pujan Raut — exploring software engineering, creative development and interactive technology.",
-  applicationName: "Pujan Raut Portfolio",
+  title: { default: "Pujan Raut — Independent Developer", template: "%s — Pujan Raut" },
+  description: "Pujan Raut is an independent developer from Nepal exploring AI, intelligent systems, product engineering, and thoughtful digital experiences.",
+  applicationName: "Pujan Raut — Obsidian Signal",
   openGraph: {
     type: "website",
-    title: "Pujan Raut — Creative Developer",
-    description:
-      "Digital experiences at the intersection of software, design and emerging technology.",
+    title: "Pujan Raut — Independent Developer",
+    description: "Useful technology. Thoughtfully made. Explore the practice, interests, and ideas of Pujan Raut.",
     siteName: "Pujan Raut",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Pujan Raut — Creative Developer",
-    description: "Software, design and interactive technology.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: "summary_large_image", title: "Pujan Raut — Independent Developer", description: "AI, intelligent systems, product engineering, and research." },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#05060a",
+  themeColor: "#080b0a",
   colorScheme: "dark",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <MotionEnhancements />
+        {children}
+      </body>
     </html>
   );
 }

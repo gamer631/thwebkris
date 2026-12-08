@@ -1,0 +1,12 @@
+.pr-motion-layer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+.pr-motion-halo{position:absolute;top:12%;right:-18vw;width:min(52vw,760px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(200,255,90,.075),rgba(200,255,90,.018) 42%,transparent 70%);filter:blur(18px)}
+.pr-pointer-glow{position:absolute;top:0;left:0;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,90,.055),transparent 68%);will-change:transform;opacity:.8}
+.pr-site{position:relative;isolation:isolate}
+.pr-header,.pr-footer,.pr-site>section{position:relative;z-index:1}
+.pr-button-primary{position:relative;isolation:isolate;overflow:hidden}
+.pr-button-primary::after{content:"";position:absolute;inset:-1px;z-index:-1;transform:translateX(-120%) skewX(-18deg);background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.34) 48%,transparent 70%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pr-button-primary:hover::after{transform:translateX(120%) skewX(-18deg)}
+.pr-contact-card,.pr-principles article,.pr-process-grid article{position:relative;overflow:hidden}
+.pr-contact-card::before,.pr-principles article::before,.pr-process-grid article::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(200,255,90,.075),transparent 42%);opacity:0;transition:opacity .35s}
+.pr-contact-card:hover::before,.pr-principles article:hover::before,.pr-process-grid article:hover::before{opacity:1}
+@media(max-width:760px),(prefers-reduced-motion:reduce){.pr-pointer-glow,.pr-motion-halo{display:none}.pr-button-primary::after{display:none}}
