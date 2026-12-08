@@ -31,11 +31,18 @@ export function MotionEnhancements() {
       });
 
       document.querySelectorAll<HTMLElement>(".pr-nav").forEach((element) => {
-        const stop = autoAnimate(element, { duration: 260, easing: "ease-out" });
-        cleanups.push(stop);
+        const enable = autoAnimate(element, { duration: 260, easing: "ease-out" });
+        cleanups.push(() => enable(false));
       });
 
-      const move = (event: PointerEvent) => api.start({ x: event.clientX, y: event.clientY });
+      const move = (event: PointerEvent) => {
+        api.start({ x: event.clientX, y: event.clientY });
+        document.querySelectorAll<HTMLElement>(".pr-contact-card,.pr-principles article,.pr-process-grid article").forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+        });
+      };
       window.addEventListener("pointermove", move, { passive: true });
       cleanups.push(() => window.removeEventListener("pointermove", move));
     }
