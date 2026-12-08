@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Asterisk, Menu, Sparkles, X } from "lucide-react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import type { Group } from "three";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -91,10 +93,59 @@ function Footer() {
   );
 }
 
+function SignalGeometry() {
+  const group = useRef<Group>(null);
+  useFrame((state, delta) => {
+    if (!group.current) return;
+    group.current.rotation.y += delta * 0.12;
+    group.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.22) * 0.12;
+  });
+
+  return (
+    <group ref={group}>
+      <mesh rotation={[0.55, 0.15, 0]}>
+        <torusKnotGeometry args={[0.78, 0.018, 180, 12, 2, 5]} />
+        <meshStandardMaterial color="#c8ff5a" emissive="#83b52d" emissiveIntensity={1.15} metalness={0.78} roughness={0.24} />
+      </mesh>
+      <mesh rotation={[Math.PI / 2.7, 0.2, 0]}>
+        <torusGeometry args={[1.12, 0.006, 8, 160]} />
+        <meshBasicMaterial color="#e2ffad" transparent opacity={0.5} />
+      </mesh>
+      <mesh rotation={[0.2, 0.7, Math.PI / 3]}>
+        <torusGeometry args={[1.28, 0.004, 8, 160]} />
+        <meshBasicMaterial color="#c8ff5a" transparent opacity={0.28} />
+      </mesh>
+      <mesh>
+        <icosahedronGeometry args={[0.16, 2]} />
+        <meshStandardMaterial color="#e2ffad" emissive="#c8ff5a" emissiveIntensity={0.8} metalness={0.65} roughness={0.2} />
+      </mesh>
+    </group>
+  );
+}
+
+function SignalScene() {
+  return (
+    <div className="pr-3d-scene">
+      <Canvas
+        camera={{ position: [0, 0, 4.4], fov: 38 }}
+        dpr={[1, 1.35]}
+        gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
+        fallback={<span className="pr-scene-fallback" />}
+      >
+        <ambientLight intensity={0.7} />
+        <pointLight position={[3, 2, 4]} intensity={24} color="#d8ff9a" />
+        <pointLight position={[-3, -2, -2]} intensity={12} color="#82a943" />
+        <SignalGeometry />
+      </Canvas>
+    </div>
+  );
+}
+
 function OrbitalArtwork() {
   return (
     <div className="pr-art" aria-hidden="true">
       <div className="pr-art-glow" />
+      <SignalScene />
       <div className="pr-orbit pr-orbit-a"><i /></div>
       <div className="pr-orbit pr-orbit-b"><i /></div>
       <div className="pr-orbit pr-orbit-c"><i /></div>
