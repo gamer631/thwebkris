@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, GitCommitHorizontal, Github } from "lucide-react";
+import { ArrowUpRight, GitCommitHorizontal } from "lucide-react";
 
 type Activity = { id: string; type: string; repo: string; message: string; date: string; url: string };
 type Payload = { publicRepos: number; followers: number; events: Activity[]; profileUrl: string };
