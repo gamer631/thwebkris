@@ -1,134 +1,363 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Asterisk, Menu, MoveUpRight, Sparkles, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Asterisk, Menu, Sparkles, X } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 type Page = "home" | "about" | "expertise" | "contact";
-const nav = [
+
+const navigation: { label: string; href: string; page: Page }[] = [
   { label: "Home", href: "/", page: "home" },
   { label: "About", href: "/about", page: "about" },
   { label: "Expertise", href: "/expertise", page: "expertise" },
   { label: "Contact", href: "/contact", page: "contact" },
-] as const;
-
-const disciplines = [
-  { number: "01", title: "Artificial intelligence", detail: "Exploring machine learning, intelligent systems and practical AI experiences.", words: ["Machine learning", "LLM systems", "Applied AI"] },
-  { number: "02", title: "Digital experiences", detail: "Building thoughtful interfaces that balance clarity, performance and character.", words: ["Frontend engineering", "Interaction design", "Web experiences"] },
-  { number: "03", title: "Systems engineering", detail: "Understanding the foundations beneath software: architecture, tooling and reliable systems.", words: ["Software architecture", "Developer tooling", "Automation"] },
-  { number: "04", title: "Research & experimentation", detail: "Learning through prototypes, technical exploration and turning questions into working ideas.", words: ["Technical research", "Prototyping", "Problem solving"] },
 ];
 
+const disciplines = [
+  { number: "01", title: "AI & machine learning", detail: "Exploring model behaviour, applied intelligence, and AI experiences that solve real problems.", tags: ["Machine learning", "LLM systems", "Applied AI"] },
+  { number: "02", title: "Product engineering", detail: "Designing and building thoughtful digital experiences with clarity, performance, and character.", tags: ["Frontend engineering", "Interaction design", "Web experiences"] },
+  { number: "03", title: "Systems & developer tools", detail: "Understanding the foundations beneath software: architecture, workflows, automation, and reliable systems.", tags: ["Software architecture", "Developer tooling", "Automation"] },
+  { number: "04", title: "Research & experimentation", detail: "Learning through prototypes, technical exploration, and evidence-led iteration.", tags: ["Technical research", "Prototyping", "Problem solving"] },
+];
+
+function TransitionLink({ href, className, children, label, onNavigate }: {
+  href: string;
+  className?: string;
+  children: React.ReactNode;
+  label?: string;
+  onNavigate?: () => void;
+}) {
+  const router = useRouter();
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    onNavigate?.();
+    if (window.location.pathname === href) return;
+    const curtain = document.querySelector(".pr-route-curtain");
+    if (!curtain) {
+      router.push(href);
+      return;
+    }
+    gsap.to(curtain, {
+      scaleY: 1,
+      transformOrigin: "bottom",
+      duration: 0.42,
+      ease: "power4.inOut",
+      onComplete: () => router.push(href),
+    });
+  };
+  return <Link href={href} className={className} aria-label={label} onClick={handleClick}>{children}</Link>;
+}
+
 function Wordmark() {
-  return <Link className="lux-wordmark" href="/" aria-label="Pujan Raut home"><span className="lux-monogram">P<span>R</span></span><span className="lux-wordmark-name">PUJAN RAUT<small>INDEPENDENT DEVELOPER</small></span></Link>;
+  return (
+    <TransitionLink href="/" className="pr-wordmark" label="Pujan Raut home">
+      <span className="pr-monogram">P<span>R</span></span>
+      <span className="pr-wordmark-copy">PUJAN RAUT<small>INDEPENDENT DIGITAL PRACTICE</small></span>
+    </TransitionLink>
+  );
 }
 
 function Header({ page }: { page: Page }) {
   const [open, setOpen] = useState(false);
   return (
-    <header className="lux-header">
+    <header className="pr-header">
       <Wordmark />
-      <nav className={"lux-nav" + (open ? " is-open" : "")} aria-label="Primary navigation">
-        {nav.map((item) => <a key={item.page} href={item.href} onClick={() => setOpen(false)} className={page === item.page ? "is-active" : ""} aria-current={page === item.page ? "page" : undefined}>{item.label}<span /></a>)}
+      <nav className={"pr-nav" + (open ? " is-open" : "")} aria-label="Primary navigation">
+        {navigation.map((item) => (
+          <TransitionLink key={item.page} href={item.href} onNavigate={() => setOpen(false)} className={page === item.page ? "is-active" : ""}>
+            <span className="pr-nav-index">0{navigation.indexOf(item) + 1}</span>{item.label}
+          </TransitionLink>
+        ))}
       </nav>
-      <a className="lux-header-cta" href="/contact">LET’S TALK <MoveUpRight size={14} /></a>
-      <button className="lux-menu" type="button" onClick={() => setOpen((value) => !value)} aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open}>{open ? <X /> : <Menu />}</button>
+      <TransitionLink href="/contact" className="pr-header-cta">LET’S TALK <ArrowUpRight size={14} /></TransitionLink>
+      <button className="pr-menu" type="button" onClick={() => setOpen((value) => !value)} aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open}>
+        {open ? <X size={19} /> : <Menu size={19} />}
+      </button>
     </header>
   );
 }
 
 function Footer() {
-  return <footer className="lux-footer"><Link href="/" className="lux-footer-mark">PR<span>.</span></Link><span>INDEPENDENTLY CURIOUS. INTENTIONALLY BUILT.</span><a href="#top" className="lux-back-top">BACK TO TOP <ArrowUpRight size={13} /></a></footer>;
+  return (
+    <footer className="pr-footer">
+      <TransitionLink href="/" className="pr-footer-mark">PR<span>.</span></TransitionLink>
+      <span>BUILT WITH CURIOSITY / NEPAL</span>
+      <button className="pr-back-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>BACK TO TOP <ArrowUpRight size={13} /></button>
+    </footer>
+  );
 }
 
 function OrbitalArtwork() {
-  return <div className="lux-art" aria-hidden="true"><div className="lux-art-glow" /><div className="lux-ring lux-ring-a"><i /></div><div className="lux-ring lux-ring-b"><i /></div><div className="lux-ring lux-ring-c"><i /></div><div className="lux-art-core"><span>PR</span></div><span className="lux-coordinate lux-coordinate-a">27°42′N<br />85°19′E</span><span className="lux-coordinate lux-coordinate-b">FIG. 001 — FORM / MOTION</span><span className="lux-cross lux-cross-a">+</span><span className="lux-cross lux-cross-b">+</span></div>;
+  return (
+    <div className="pr-art" aria-hidden="true">
+      <div className="pr-art-glow" />
+      <div className="pr-orbit pr-orbit-a"><i /></div>
+      <div className="pr-orbit pr-orbit-b"><i /></div>
+      <div className="pr-orbit pr-orbit-c"><i /></div>
+      <div className="pr-art-core"><span>PR</span></div>
+      <span className="pr-coordinate pr-coordinate-a">27°42′N<br />85°19′E</span>
+      <span className="pr-coordinate pr-coordinate-b">FIELD NOTE / 001</span>
+      <span className="pr-cross pr-cross-a">+</span>
+      <span className="pr-cross pr-cross-b">+</span>
+    </div>
+  );
+}
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="pr-eyebrow"><span className="pr-status-dot" />{children}</p>;
+}
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return <span className="pr-section-label">{children}</span>;
+}
+
+function ActionLink({ href, children, primary = false }: { href: string; children: React.ReactNode; primary?: boolean }) {
+  return <TransitionLink href={href} className={primary ? "pr-button pr-button-primary" : "pr-button pr-button-secondary"}>{children}</TransitionLink>;
 }
 
 function HomePage() {
-  return <>
-    <section className="lux-home-hero lux-wrap" id="top">
-      <div className="lux-eyebrow lux-hero-eyebrow"><span className="lux-status-dot" /> PORTFOLIO / 2026 <span className="lux-eyebrow-line" /> NEPAL</div>
-      <div className="lux-home-grid">
-        <div className="lux-home-copy">
-          <p className="lux-overline">THE DIGITAL CRAFT OF</p>
-          <h1><span className="lux-line-mask"><span className="lux-title-line">Pujan</span></span><span className="lux-line-mask"><span className="lux-title-line lux-title-italic">Raut<span className="lux-gold-dot">.</span></span></span></h1>
-          <p className="lux-home-description">Developer, technology enthusiast and curious mind. I explore the space between intelligent technology and meaningful digital experiences.</p>
-          <div className="lux-hero-actions"><a href="/about" className="lux-button lux-button-gold">DISCOVER MY STORY <ArrowUpRight size={16} /></a><a href="/expertise" className="lux-text-link">EXPLORE EXPERTISE <ArrowRight size={15} /></a></div>
+  return (
+    <>
+      <section className="pr-home-hero pr-wrap" id="top">
+        <Eyebrow>INDEPENDENT DEVELOPER / NEPAL / 2026</Eyebrow>
+        <div className="pr-home-grid">
+          <div className="pr-home-copy">
+            <p className="pr-overline">THE DIGITAL CRAFT OF</p>
+            <h1><span className="pr-title-mask"><span className="pr-title-line">I build the</span></span><span className="pr-title-mask"><span className="pr-title-line pr-title-accent">next signal.</span></span></h1>
+            <p className="pr-home-description">I’m Pujan Raut — exploring AI, intelligent systems, and thoughtful digital experiences. I turn ambitious ideas into useful technology.</p>
+            <div className="pr-hero-actions">
+              <ActionLink href="/expertise" primary>EXPLORE MY APPROACH <ArrowUpRight size={15} /></ActionLink>
+              <ActionLink href="/about">DISCOVER MY STORY <ArrowRight size={15} /></ActionLink>
+            </div>
+          </div>
+          <OrbitalArtwork />
         </div>
-        <OrbitalArtwork />
-      </div>
-      <div className="lux-hero-foot"><span>SCROLL TO DISCOVER <ArrowDown size={13} /></span><span>DESIGNING TOMORROW, ONE IDEA AT A TIME</span><span>01 — 04</span></div>
-    </section>
-    <section className="lux-intro-band lux-wrap lux-reveal"><span className="lux-section-tag">A LITTLE ABOUT MY APPROACH</span><p>Good technology should feel <em>effortless.</em> Great technology should make you wonder how you ever worked without it.</p><a href="/about" className="lux-circle-link" aria-label="Read about Pujan"><ArrowUpRight /></a></section>
-    <section className="lux-home-focus lux-wrap lux-reveal"><div className="lux-section-top"><span className="lux-section-tag">WHAT DRIVES ME / 01</span><span className="lux-muted-label">CURIOSITY WITHOUT A FINISH LINE</span></div><div className="lux-focus-teaser"><h2>Technology is<br /><em>my medium.</em></h2><div><p>From intelligent systems to expressive interfaces, I’m interested in the details that turn ambitious concepts into useful realities.</p><a href="/expertise" className="lux-underlined-link">EXPLORE MY EXPERTISE <ArrowUpRight size={14} /></a></div></div></section>
-    <section className="lux-home-cta lux-wrap lux-reveal"><span className="lux-section-tag">HAVE SOMETHING IN MIND?</span><h2>Let’s create<br /><em>what’s next.</em></h2><a href="/contact" className="lux-button lux-button-outline">START A CONVERSATION <ArrowUpRight size={16} /></a><div className="lux-cta-orbit" aria-hidden="true" /></section>
-  </>;
+        <div className="pr-hero-foot"><span>SCROLL TO EXPLORE <ArrowDown size={13} /></span><span>USEFUL TECHNOLOGY. THOUGHTFULLY MADE.</span><span>01 — 04</span></div>
+      </section>
+
+      <section className="pr-marquee-wrap" aria-label="Areas of interest">
+        <div className="pr-marquee-track">
+          {Array.from({ length: 2 }, (_, index) => (
+            <div className="pr-marquee-group" key={index}>
+              <span>AI & MACHINE LEARNING</span><i>✳</i><span>PRODUCT ENGINEERING</span><i>✳</i><span>SYSTEMS & TOOLS</span><i>✳</i><span>RESEARCH & EXPERIMENTATION</span><i>✳</i>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="pr-intro-band pr-wrap pr-reveal">
+        <SectionLabel>A PRACTICE BUILT AROUND CURIOSITY</SectionLabel>
+        <p>Good technology should feel <em>effortless.</em> Great technology should make you wonder how you ever worked without it.</p>
+        <TransitionLink href="/about" className="pr-circle-link" label="Read about Pujan"><ArrowUpRight /></TransitionLink>
+      </section>
+
+      <section className="pr-manifesto pr-wrap pr-reveal">
+        <div className="pr-section-top"><SectionLabel>01 / THE POINT OF VIEW</SectionLabel><span className="pr-muted-label">CURIOSITY WITHOUT A FINISH LINE</span></div>
+        <div className="pr-manifesto-heading"><h2>Useful technology.<br /><em>Thoughtfully made.</em></h2><p>From intelligent systems to expressive interfaces, I’m interested in the details that turn ambitious concepts into useful realities.</p></div>
+        <div className="pr-principles">
+          <article><span>01 / BUILD WITH INTENT</span><h3>Make it useful.</h3><p>Start with the problem, then engineer a clear and durable solution.</p></article>
+          <article><span>02 / STAY EXPERIMENTAL</span><h3>Learn by making.</h3><p>Prototype, test assumptions, and keep the feedback loop honest.</p></article>
+          <article><span>03 / THINK LONG-TERM</span><h3>Build beyond today.</h3><p>Care about craft, accessibility, and the people technology serves.</p></article>
+        </div>
+      </section>
+
+      <section className="pr-home-cta pr-wrap pr-reveal">
+        <SectionLabel>HAVE SOMETHING IN MIND?</SectionLabel>
+        <h2>Have a good problem?<br /><em>Let’s make it matter.</em></h2>
+        <ActionLink href="/contact" primary>START A CONVERSATION <ArrowUpRight size={15} /></ActionLink>
+        <div className="pr-cta-orbit" aria-hidden="true" />
+      </section>
+    </>
+  );
 }
 
 function AboutPage() {
-  return <section className="lux-inner-page lux-wrap" id="top">
-    <div className="lux-page-topline"><span className="lux-section-tag">02 / THE PERSON BEHIND THE PIXELS</span><span className="lux-muted-label">ABOUT</span></div>
-    <div className="lux-page-heading lux-reveal"><p className="lux-overline">A MIND IN CONSTANT MOTION</p><h1>Curious by<br /><em>nature.</em></h1><p className="lux-page-lead">I’m Pujan Raut — an independent developer from Nepal, drawn to the intersection of technology, creativity and problem solving.</p></div>
-    <div className="lux-about-layout">
-      <div className="lux-about-visual lux-reveal"><OrbitalArtwork /><span className="lux-visual-caption">A STUDY IN CURIOSITY / NO. 002</span></div>
-      <div className="lux-about-story lux-reveal"><span className="lux-section-tag">THE WAY I SEE IT</span><h2>Learn deeply.<br /><em>Build boldly.</em></h2><p>I believe the best way to understand technology is to get hands-on with it. I enjoy exploring how things work, experimenting with ideas and gradually turning what I learn into something real.</p><p>My interests move across software engineering, artificial intelligence, systems and digital product experiences. I’m motivated by meaningful challenges, thoughtful craft and the possibility of building things that are genuinely useful.</p><p>There is always more to learn. That is the exciting part.</p><div className="lux-signature">Pujan Raut<span>ALWAYS EXPLORING <Asterisk size={13} /></span></div></div>
-    </div>
-    <div className="lux-values lux-reveal"><div className="lux-section-top"><span className="lux-section-tag">PERSONAL PRINCIPLES</span><span className="lux-muted-label">THE FOUNDATION</span></div><div className="lux-values-grid"><article><span>01</span><h3>Stay curious.</h3><p>Ask better questions. Keep learning. Never stop exploring.</p></article><article><span>02</span><h3>Make it useful.</h3><p>Let real problems guide the work, not technology for its own sake.</p></article><article><span>03</span><h3>Care about craft.</h3><p>Thoughtful details, clear thinking and quality in every layer.</p></article></div></div>
-    <div className="lux-page-next"><span>CONTINUE EXPLORING</span><a href="/expertise">Areas of expertise <ArrowUpRight /></a></div>
-  </section>;
+  return (
+    <section className="pr-inner-page pr-wrap" id="top">
+      <div className="pr-page-topline"><SectionLabel>02 / THE PERSON BEHIND THE PRACTICE</SectionLabel><span className="pr-muted-label">ABOUT</span></div>
+      <div className="pr-page-heading pr-reveal">
+        <p className="pr-overline">A MIND IN CONSTANT MOTION</p>
+        <h1>Curiosity is my<br /><em>operating system.</em></h1>
+        <p className="pr-page-lead">I’m Pujan Raut, an independent developer from Nepal. I’m interested in the space where engineering, artificial intelligence, and human needs meet — and in building technology that earns its place in the real world.</p>
+      </div>
+      <div className="pr-about-layout">
+        <div className="pr-about-visual pr-reveal"><OrbitalArtwork /><span className="pr-visual-caption">A STUDY IN CURIOSITY / NO. 002</span></div>
+        <div className="pr-about-story pr-reveal">
+          <SectionLabel>THE WAY I SEE IT</SectionLabel>
+          <h2>Learn deeply.<br /><em>Build boldly.</em></h2>
+          <p>I believe the best way to understand technology is to get hands-on with it. I enjoy exploring how things work, experimenting with ideas, and gradually turning what I learn into something real.</p>
+          <p>My interests move across software engineering, artificial intelligence, systems, and digital product experiences. I’m motivated by meaningful challenges, thoughtful craft, and the possibility of building things that are genuinely useful.</p>
+          <p>There is always more to learn. That is the exciting part.</p>
+          <div className="pr-signature">Pujan Raut<span>ALWAYS EXPLORING <Asterisk size={13} /></span></div>
+        </div>
+      </div>
+      <div className="pr-values pr-reveal">
+        <div className="pr-section-top"><SectionLabel>PERSONAL PRINCIPLES</SectionLabel><span className="pr-muted-label">THE FOUNDATION</span></div>
+        <div className="pr-values-grid">
+          <article><span>01</span><h3>Stay curious.</h3><p>Ask better questions. Keep learning. Never stop exploring.</p></article>
+          <article><span>02</span><h3>Make it useful.</h3><p>Let real problems guide the work, not technology for its own sake.</p></article>
+          <article><span>03</span><h3>Care about craft.</h3><p>Thoughtful details, clear thinking, and quality in every layer.</p></article>
+        </div>
+      </div>
+      <div className="pr-page-next"><span>CONTINUE EXPLORING</span><TransitionLink href="/expertise">Areas of expertise <ArrowUpRight /></TransitionLink></div>
+    </section>
+  );
 }
 
 function ExpertisePage() {
-  return <section className="lux-inner-page lux-wrap" id="top">
-    <div className="lux-page-topline"><span className="lux-section-tag">03 / WHAT I EXPLORE</span><span className="lux-muted-label">EXPERTISE</span></div>
-    <div className="lux-page-heading lux-reveal"><p className="lux-overline">A MULTIDISCIPLINARY MINDSET</p><h1>Many fields.<br /><em>One curiosity.</em></h1><p className="lux-page-lead">A growing set of interests shaped by experimentation, independent learning and a desire to understand the technology shaping our world.</p></div>
-    <div className="lux-disciplines">{disciplines.map((item) => <article className="lux-discipline lux-reveal" key={item.number}><span className="lux-discipline-number">{item.number}</span><div className="lux-discipline-main"><h2>{item.title}</h2><p>{item.detail}</p><div className="lux-discipline-tags">{item.words.map((word) => <span key={word}>{word}</span>)}</div></div><ArrowUpRight className="lux-discipline-arrow" size={21} /></article>)}</div>
-    <div className="lux-expertise-note lux-reveal"><Sparkles size={19} /><p>These are active areas of exploration — a snapshot of what I’m learning, practising and aiming to deepen over time.</p></div>
-    <div className="lux-page-next"><span>HAVE A CHALLENGE IN MIND?</span><a href="/contact">Let’s talk about it <ArrowUpRight /></a></div>
-  </section>;
+  return (
+    <section className="pr-inner-page pr-wrap" id="top">
+      <div className="pr-page-topline"><SectionLabel>03 / WHAT I EXPLORE</SectionLabel><span className="pr-muted-label">EXPERTISE</span></div>
+      <div className="pr-page-heading pr-reveal">
+        <p className="pr-overline">A MULTIDISCIPLINARY MINDSET</p>
+        <h1>Many fields.<br /><em>One curiosity.</em></h1>
+        <p className="pr-page-lead">A growing set of interests shaped by experimentation, independent learning, and a desire to understand the technology shaping our world.</p>
+      </div>
+      <div className="pr-disciplines">
+        {disciplines.map((item) => (
+          <article className="pr-discipline pr-reveal" key={item.number}>
+            <span className="pr-discipline-number">{item.number}</span>
+            <div className="pr-discipline-main"><h2>{item.title}</h2><p>{item.detail}</p><div className="pr-discipline-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div>
+            <ArrowUpRight className="pr-discipline-arrow" size={21} />
+          </article>
+        ))}
+      </div>
+      <div className="pr-expertise-note pr-reveal"><Sparkles size={18} /><p>These are active areas of exploration — a snapshot of what I’m learning, practising, and aiming to deepen over time.</p></div>
+      <div className="pr-process pr-reveal">
+        <div className="pr-section-top"><SectionLabel>HOW I APPROACH A CHALLENGE</SectionLabel><span className="pr-muted-label">A SIMPLE LOOP</span></div>
+        <div className="pr-process-grid">
+          <article><span>01</span><h3>Discover</h3><p>Understand the real need.</p></article>
+          <article><span>02</span><h3>Prototype</h3><p>Make the idea tangible.</p></article>
+          <article><span>03</span><h3>Engineer</h3><p>Build with care.</p></article>
+          <article><span>04</span><h3>Iterate</h3><p>Measure and improve.</p></article>
+        </div>
+      </div>
+      <div className="pr-page-next"><span>HAVE A CHALLENGE IN MIND?</span><TransitionLink href="/contact">Let’s talk about it <ArrowUpRight /></TransitionLink></div>
+    </section>
+  );
 }
 
 function ContactPage() {
-  return <section className="lux-inner-page lux-wrap lux-contact-page" id="top">
-    <div className="lux-page-topline"><span className="lux-section-tag">04 / OPEN THE CONVERSATION</span><span className="lux-muted-label">CONTACT</span></div>
-    <div className="lux-contact-layout">
-      <div className="lux-contact-copy lux-reveal"><p className="lux-overline">GOOD THINGS START WITH A HELLO</p><h1>Have an idea?<br /><em>Let’s talk.</em></h1><p className="lux-page-lead">I’m always interested in thoughtful conversations, creative collaborations and ambitious ideas around technology.</p><div className="lux-contact-note"><span className="lux-status-dot" /> OPEN TO MEANINGFUL CONNECTIONS</div></div>
-      <div className="lux-contact-card lux-reveal"><span className="lux-section-tag">A NOTE TO BEGIN</span><div className="lux-contact-symbol"><span>PR</span><i /></div><h2>Every great project<br />starts somewhere.</h2><p>Whether you have a question, an opportunity or simply want to exchange ideas, I’d be glad to hear from you.</p><div className="lux-contact-detail"><span>CONTACT DETAILS</span><strong>Coming soon</strong><small>Direct contact links will be added here.</small></div></div>
-    </div>
-    <div className="lux-contact-bottom lux-reveal"><span>THANK YOU FOR STOPPING BY</span><Link href="/" className="lux-underlined-link"><ArrowLeft size={14} /> BACK TO HOME</Link></div>
-  </section>;
+  return (
+    <section className="pr-inner-page pr-contact-page pr-wrap" id="top">
+      <div className="pr-page-topline"><SectionLabel>04 / OPEN THE CONVERSATION</SectionLabel><span className="pr-muted-label">CONTACT</span></div>
+      <div className="pr-contact-layout">
+        <div className="pr-contact-copy pr-reveal">
+          <p className="pr-overline">GOOD THINGS START WITH A HELLO</p>
+          <h1>Have an idea?<br /><em>Let’s talk.</em></h1>
+          <p className="pr-page-lead">I’m interested in thoughtful conversations, creative collaborations, and ambitious ideas around technology.</p>
+          <div className="pr-contact-note"><span className="pr-status-dot" /> OPEN TO MEANINGFUL CONNECTIONS</div>
+        </div>
+        <div className="pr-contact-card pr-reveal">
+          <SectionLabel>A NOTE TO BEGIN</SectionLabel>
+          <div className="pr-contact-symbol"><span>PR</span><i /></div>
+          <h2>Every great project<br />starts somewhere.</h2>
+          <p>Whether you have a question, an opportunity, or simply want to exchange ideas, I’d be glad to hear from you.</p>
+          <div className="pr-contact-detail"><span>CONTACT DETAILS</span><strong>Coming soon</strong><small>Direct contact links will be added here.</small></div>
+        </div>
+      </div>
+      <div className="pr-contact-bottom pr-reveal"><span>THANK YOU FOR STOPPING BY</span><TransitionLink href="/" className="pr-underlined-link"><ArrowLeft size={14} /> BACK TO HOME</TransitionLink></div>
+    </section>
+  );
 }
 
 export function FigmaPortfolio({ page }: { page: Page }) {
   const root = useRef<HTMLElement>(null);
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const scope = root.current;
     if (!scope) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const context = gsap.context(() => {
-      if (reduced) return;
-      gsap.fromTo(".lux-header", { y: -22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .75, ease: "power3.out" });
-      gsap.fromTo(".lux-hero-eyebrow,.lux-page-topline", { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, delay: .12, ease: "power2.out" });
-      gsap.fromTo(".lux-title-line,.lux-page-heading h1,.lux-contact-copy h1", { yPercent: 115, rotate: 2 }, { yPercent: 0, rotate: 0, duration: 1.05, stagger: .12, delay: .18, ease: "power4.out" });
-      gsap.fromTo(".lux-home-description,.lux-hero-actions,.lux-page-lead", { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .8, delay: .5, stagger: .12, ease: "power3.out" });
-      gsap.fromTo(".lux-art", { scale: .84, rotate: -8, autoAlpha: 0 }, { scale: 1, rotate: 0, autoAlpha: 1, duration: 1.3, delay: .25, ease: "power3.out" });
-      gsap.to(".lux-ring-a", { rotate: 360, duration: 48, repeat: -1, ease: "none" });
-      gsap.to(".lux-ring-b", { rotate: -360, duration: 62, repeat: -1, ease: "none" });
-      gsap.to(".lux-ring-c", { rotate: 360, duration: 85, repeat: -1, ease: "none" });
-      gsap.to(".lux-art-core", { y: -9, duration: 3.6, repeat: -1, yoyo: true, ease: "sine.inOut" });
-      gsap.utils.toArray<HTMLElement>(".lux-reveal").forEach((element) => {
-        gsap.fromTo(element, { y: 36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 88%", once: true } });
+      const media = gsap.matchMedia();
+      media.add({
+        reduce: "(prefers-reduced-motion: reduce)",
+        desktop: "(min-width: 768px)",
+      }, (self) => {
+        const { reduce, desktop } = self.conditions as { reduce: boolean; desktop: boolean };
+        if (reduce) {
+          gsap.set(".pr-route-curtain", { scaleY: 0 });
+          return;
+        }
+
+        const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+        intro.fromTo(".pr-route-curtain", { scaleY: 1, transformOrigin: "top" }, { scaleY: 0, duration: 0.72, ease: "power4.inOut" })
+          .fromTo(".pr-header", { y: -20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7 }, "-=0.25")
+          .fromTo(".pr-eyebrow,.pr-page-topline", { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55 }, "-=0.35")
+          .fromTo(".pr-title-line,.pr-page-heading h1,.pr-contact-copy h1", { yPercent: 115, rotate: 2 }, { yPercent: 0, rotate: 0, duration: 1, stagger: 0.12, ease: "power4.out" }, "-=0.25")
+          .fromTo(".pr-home-description,.pr-hero-actions,.pr-page-lead", { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.72, stagger: 0.1 }, "-=0.45")
+          .fromTo(".pr-art", { scale: 0.84, rotate: -8, autoAlpha: 0 }, { scale: 1, rotate: 0, autoAlpha: 1, duration: 1.2, ease: "power3.out" }, "-=0.75");
+
+        gsap.to(".pr-orbit-a", { rotate: 360, duration: 52, repeat: -1, ease: "none" });
+        gsap.to(".pr-orbit-b", { rotate: -360, duration: 68, repeat: -1, ease: "none" });
+        gsap.to(".pr-orbit-c", { rotate: 360, duration: 92, repeat: -1, ease: "none" });
+        gsap.to(".pr-art-core", { y: -8, duration: 3.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        gsap.to(".pr-cta-orbit", { rotate: 360, duration: 100, repeat: -1, ease: "none" });
+
+        gsap.utils.toArray<HTMLElement>(".pr-reveal").forEach((element) => {
+          gsap.fromTo(element, { y: 34, autoAlpha: 0 }, {
+            y: 0, autoAlpha: 1, duration: 0.85, ease: "power3.out",
+            scrollTrigger: { trigger: element, start: "top 88%", once: true },
+          });
+        });
+
+        gsap.utils.toArray<HTMLElement>(".pr-discipline").forEach((element, index) => {
+          gsap.fromTo(element, { x: -18, autoAlpha: 0 }, {
+            x: 0, autoAlpha: 1, duration: 0.7, delay: index * 0.06, ease: "power2.out",
+            scrollTrigger: { trigger: element, start: "top 90%", once: true },
+          });
+        });
+
+        const marquee = gsap.to(".pr-marquee-track", { xPercent: -50, duration: 34, repeat: -1, ease: "none" });
+        const marqueeWrap = scope.querySelector(".pr-marquee-wrap");
+        marqueeWrap?.addEventListener("mouseenter", () => marquee.pause());
+        marqueeWrap?.addEventListener("mouseleave", () => marquee.resume());
+
+        if (desktop) {
+          gsap.utils.toArray<HTMLElement>(".pr-magnetic").forEach((element) => {
+            const xTo = gsap.quickTo(element, "x", { duration: 0.35, ease: "power3.out" });
+            const yTo = gsap.quickTo(element, "y", { duration: 0.35, ease: "power3.out" });
+            const move = (event: PointerEvent) => {
+              const rect = element.getBoundingClientRect();
+              xTo((event.clientX - rect.left - rect.width / 2) * 0.08);
+              yTo((event.clientY - rect.top - rect.height / 2) * 0.08);
+            };
+            const reset = () => { xTo(0); yTo(0); };
+            element.addEventListener("pointermove", move);
+            element.addEventListener("pointerleave", reset);
+            return () => {
+              element.removeEventListener("pointermove", move);
+              element.removeEventListener("pointerleave", reset);
+            };
+          });
+        }
+
+        return () => {
+          marquee.kill();
+          ScrollTrigger.getAll().forEach((trigger) => {
+            if (scope.contains(trigger.trigger as Node)) trigger.kill();
+          });
+        };
       });
-      gsap.utils.toArray<HTMLElement>(".lux-discipline").forEach((element, index) => {
-        gsap.fromTo(element, { x: -22, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .75, delay: index * .06, ease: "power2.out", scrollTrigger: { trigger: element, start: "top 90%", once: true } });
-      });
-      gsap.to(".lux-cta-orbit", { rotate: 360, duration: 90, repeat: -1, ease: "none" });
+      return () => media.revert();
     }, scope);
+
     return () => context.revert();
   }, [page]);
-  return <main className={"lux-site lux-page-" + page} ref={root}><div className="lux-grain" aria-hidden="true" /><div className="lux-top-glow" aria-hidden="true" /><Header page={page} />{page === "home" ? <HomePage /> : page === "about" ? <AboutPage /> : page === "expertise" ? <ExpertisePage /> : <ContactPage />}<Footer /></main>;
+
+  return (
+    <main className={"pr-site pr-page-" + page} ref={root}>
+      <div className="pr-route-curtain" aria-hidden="true" />
+      <div className="pr-grain" aria-hidden="true" />
+      <div className="pr-ambient-glow" aria-hidden="true" />
+      <Header page={page} />
+      {page === "home" ? <HomePage /> : page === "about" ? <AboutPage /> : page === "expertise" ? <ExpertisePage /> : <ContactPage />}
+      <Footer />
+    </main>
+  );
 }
