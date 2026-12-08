@@ -254,3 +254,11 @@ button{font:inherit}
   .pr-site *,.pr-site *::before,.pr-site *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .pr-route-curtain{display:none}
 }
+
+.pr-3d-scene{position:absolute;inset:2%;z-index:1;pointer-events:none;opacity:.8}
+.pr-3d-scene canvas{display:block;width:100%;height:100%}
+.pr-scene-fallback{position:absolute;inset:28%;border:1px solid rgba(200,255,90,.18);border-radius:50%;background:radial-gradient(circle,rgba(200,255,90,.12),transparent 70%)}
+.pr-orbit{z-index:2}
+.pr-art-core{z-index:3}
+@media(max-width:760px){.pr-3d-scene{inset:8%;opacity:.56}}
+@media(prefers-reduced-motion:reduce){.pr-3d-scene{display:none}}
