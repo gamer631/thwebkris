@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { autoAnimate } from "@formkit/auto-animate";
+import autoAnimate from "@formkit/auto-animate";
 import { motion, useMotionValue, useSpring } from "motion/react";
 
 export function MotionEnhancements() {
