@@ -1,5 +1,5 @@
 import { FigmaPortfolio } from "@/components/figma-portfolio";
 
 export default function HomePage() {
-  return <FigmaPortfolio />;
+  return <FigmaPortfolio page="home" />;
 }
