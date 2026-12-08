@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Asterisk, Menu, MoveUpRight, Sparkles, X } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -21,7 +22,7 @@ const disciplines = [
 ];
 
 function Wordmark() {
-  return <a className="lux-wordmark" href="/" aria-label="Pujan Raut home"><span className="lux-monogram">P<span>R</span></span><span className="lux-wordmark-name">PUJAN RAUT<small>INDEPENDENT DEVELOPER</small></span></a>;
+  return <Link className="lux-wordmark" href="/" aria-label="Pujan Raut home"><span className="lux-monogram">P<span>R</span></span><span className="lux-wordmark-name">PUJAN RAUT<small>INDEPENDENT DEVELOPER</small></span></Link>;
 }
 
 function Header({ page }: { page: Page }) {
@@ -39,7 +40,7 @@ function Header({ page }: { page: Page }) {
 }
 
 function Footer() {
-  return <footer className="lux-footer"><a href="/" className="lux-footer-mark">PR<span>.</span></a><span>INDEPENDENTLY CURIOUS. INTENTIONALLY BUILT.</span><a href="#top" className="lux-back-top">BACK TO TOP <ArrowUpRight size={13} /></a></footer>;
+  return <footer className="lux-footer"><Link href="/" className="lux-footer-mark">PR<span>.</span></Link><span>INDEPENDENTLY CURIOUS. INTENTIONALLY BUILT.</span><a href="#top" className="lux-back-top">BACK TO TOP <ArrowUpRight size={13} /></a></footer>;
 }
 
 function OrbitalArtwork() {
@@ -97,7 +98,7 @@ function ContactPage() {
       <div className="lux-contact-copy lux-reveal"><p className="lux-overline">GOOD THINGS START WITH A HELLO</p><h1>Have an idea?<br /><em>Let’s talk.</em></h1><p className="lux-page-lead">I’m always interested in thoughtful conversations, creative collaborations and ambitious ideas around technology.</p><div className="lux-contact-note"><span className="lux-status-dot" /> OPEN TO MEANINGFUL CONNECTIONS</div></div>
       <div className="lux-contact-card lux-reveal"><span className="lux-section-tag">A NOTE TO BEGIN</span><div className="lux-contact-symbol"><span>PR</span><i /></div><h2>Every great project<br />starts somewhere.</h2><p>Whether you have a question, an opportunity or simply want to exchange ideas, I’d be glad to hear from you.</p><div className="lux-contact-detail"><span>CONTACT DETAILS</span><strong>Coming soon</strong><small>Direct contact links will be added here.</small></div></div>
     </div>
-    <div className="lux-contact-bottom lux-reveal"><span>THANK YOU FOR STOPPING BY</span><a href="/" className="lux-underlined-link"><ArrowLeft size={14} /> BACK TO HOME</a></div>
+    <div className="lux-contact-bottom lux-reveal"><span>THANK YOU FOR STOPPING BY</span><Link href="/" className="lux-underlined-link"><ArrowLeft size={14} /> BACK TO HOME</Link></div>
   </section>;
 }
 
