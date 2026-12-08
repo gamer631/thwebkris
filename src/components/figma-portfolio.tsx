@@ -116,7 +116,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 function ActionLink({ href, children, primary = false }: { href: string; children: React.ReactNode; primary?: boolean }) {
-  return <TransitionLink href={href} className={primary ? "pr-button pr-button-primary" : "pr-button pr-button-secondary"}>{children}</TransitionLink>;
+  return <TransitionLink href={href} className={primary ? "pr-button pr-button-primary pr-magnetic" : "pr-button pr-button-secondary"}>{children}</TransitionLink>;
 }
 
 function HomePage() {
@@ -318,6 +318,7 @@ export function FigmaPortfolio({ page }: { page: Page }) {
         marqueeWrap?.addEventListener("mouseenter", () => marquee.pause());
         marqueeWrap?.addEventListener("mouseleave", () => marquee.resume());
 
+        const magneticCleanups: (() => void)[] = [];
         if (desktop) {
           gsap.utils.toArray<HTMLElement>(".pr-magnetic").forEach((element) => {
             const xTo = gsap.quickTo(element, "x", { duration: 0.35, ease: "power3.out" });
@@ -330,14 +331,15 @@ export function FigmaPortfolio({ page }: { page: Page }) {
             const reset = () => { xTo(0); yTo(0); };
             element.addEventListener("pointermove", move);
             element.addEventListener("pointerleave", reset);
-            return () => {
+            magneticCleanups.push(() => {
               element.removeEventListener("pointermove", move);
               element.removeEventListener("pointerleave", reset);
-            };
+            });
           });
         }
 
         return () => {
+          magneticCleanups.forEach((cleanup) => cleanup());
           marquee.kill();
           ScrollTrigger.getAll().forEach((trigger) => {
             if (scope.contains(trigger.trigger as Node)) trigger.kill();
