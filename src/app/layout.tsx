@@ -4,23 +4,23 @@ import "./figma-portfolio.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Pujan Raut — Developer",
+    default: "Pujan Raut — Independent Developer",
     template: "%s — Pujan Raut",
   },
   description:
-    "Pujan Raut is an independent developer from Nepal exploring AI, intelligent systems, software engineering and thoughtful digital experiences.",
-  applicationName: "Pujan Raut Portfolio",
+    "Pujan Raut is an independent developer from Nepal exploring AI, intelligent systems, product engineering, and thoughtful digital experiences.",
+  applicationName: "Pujan Raut — Obsidian Signal",
   openGraph: {
     type: "website",
-    title: "Pujan Raut — Developer",
+    title: "Pujan Raut — Independent Developer",
     description:
-      "Building what comes next through software engineering, AI and research-driven experimentation.",
+      "Useful technology. Thoughtfully made. Explore the practice, interests, and ideas of Pujan Raut.",
     siteName: "Pujan Raut",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pujan Raut — Developer",
-    description: "Software, AI, intelligent systems and research.",
+    title: "Pujan Raut — Independent Developer",
+    description: "AI, intelligent systems, product engineering, and research.",
   },
   robots: { index: true, follow: true },
 };
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#080d0c",
+  themeColor: "#080b0a",
   colorScheme: "dark",
 };
 
