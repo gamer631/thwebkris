@@ -1,36 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./figma-portfolio.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Pujan Raut — Creative Developer",
+    default: "Pujan Raut — Developer",
     template: "%s — Pujan Raut",
   },
   description:
-    "The portfolio of Pujan Raut — exploring software engineering, creative development and interactive technology.",
+    "Pujan Raut is an independent developer from Nepal exploring AI, intelligent systems, software engineering and thoughtful digital experiences.",
   applicationName: "Pujan Raut Portfolio",
   openGraph: {
     type: "website",
-    title: "Pujan Raut — Creative Developer",
+    title: "Pujan Raut — Developer",
     description:
-      "Digital experiences at the intersection of software, design and emerging technology.",
+      "Building what comes next through software engineering, AI and research-driven experimentation.",
     siteName: "Pujan Raut",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pujan Raut — Creative Developer",
-    description: "Software, design and interactive technology.",
+    title: "Pujan Raut — Developer",
+    description: "Software, AI, intelligent systems and research.",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#05060a",
+  themeColor: "#080d0c",
   colorScheme: "dark",
 };
 
