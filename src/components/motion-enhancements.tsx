@@ -3,15 +3,13 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { autoAnimate } from "@formkit/auto-animate";
-import { animated, to, useSpring } from "@react-spring/web";
-import { motion } from "motion/react";
+import { motion, useMotionValue, useSpring } from "motion/react";
 
 export function MotionEnhancements() {
-  const [spring, api] = useSpring(() => ({
-    x: -400,
-    y: -400,
-    config: { mass: 1, tension: 90, friction: 24 },
-  }));
+  const pointerX = useMotionValue(-400);
+  const pointerY = useMotionValue(-400);
+  const x = useSpring(pointerX, { stiffness: 90, damping: 24 });
+  const y = useSpring(pointerY, { stiffness: 90, damping: 24 });
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -35,9 +33,11 @@ export function MotionEnhancements() {
         cleanups.push(() => enable(false));
       });
 
+      const cards = document.querySelectorAll<HTMLElement>(".pr-contact-card,.pr-principles article,.pr-process-grid article");
       const move = (event: PointerEvent) => {
-        api.start({ x: event.clientX, y: event.clientY });
-        document.querySelectorAll<HTMLElement>(".pr-contact-card,.pr-principles article,.pr-process-grid article").forEach((card) => {
+        pointerX.set(event.clientX - 180);
+        pointerY.set(event.clientY - 180);
+        cards.forEach((card) => {
           const rect = card.getBoundingClientRect();
           card.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
           card.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
@@ -48,7 +48,7 @@ export function MotionEnhancements() {
     }
 
     return () => cleanups.forEach((cleanup) => cleanup());
-  }, [api]);
+  }, [pointerX, pointerY]);
 
   return (
     <div className="pr-motion-layer" aria-hidden="true">
@@ -57,10 +57,7 @@ export function MotionEnhancements() {
         animate={{ opacity: [0.24, 0.48, 0.24], scale: [0.94, 1.06, 0.94] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       />
-      <animated.div
-        className="pr-pointer-glow"
-        style={{ transform: to([spring.x, spring.y], (x, y) => `translate3d(${x - 180}px, ${y - 180}px, 0)`) }}
-      />
+      <motion.div className="pr-pointer-glow" style={{ x, y }} />
     </div>
   );
 }
