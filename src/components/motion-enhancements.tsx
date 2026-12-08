@@ -29,8 +29,8 @@ export function MotionEnhancements() {
       });
 
       document.querySelectorAll<HTMLElement>(".pr-nav").forEach((element) => {
-        const enable = autoAnimate(element, { duration: 260, easing: "ease-out" });
-        cleanups.push(() => enable(false));
+        const controller = autoAnimate(element, { duration: 260, easing: "ease-out" });
+        cleanups.push(() => controller.disable());
       });
 
       const cards = document.querySelectorAll<HTMLElement>(".pr-contact-card,.pr-principles article,.pr-process-grid article");
