@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Issue, manage and verify digital certificates.">
+  <title>Certificate Portal | Krish Raut</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../">KR<span>.</span> <small>Certificate Portal</small></a><nav><a href="#verify">Verify</a><a href="#admin">Issuer access</a></nav></header>
+<main>
+<section class="hero"><p class="eyebrow">DIGITAL CREDENTIALS · VERIFIABLE RECORDS</p><h1>Achievement,<br><em>made verifiable.</em></h1><p class="intro">A secure place to issue, manage and verify certificates. Every issued credential receives a unique ID and a public verification link.</p><a class="primary" href="#verify">Verify a certificate <span>↗</span></a></section>
+<section class="panel verify" id="verify"><div><p class="eyebrow">PUBLIC VERIFICATION</p><h2>Check a certificate</h2><p class="muted">Enter the certificate ID printed on the document or open its QR code link.</p></div><form id="verify-form"><label for="certificate-id">Certificate ID</label><div class="input-row"><input id="certificate-id" autocomplete="off" placeholder="KR-2026-ABC123" required><button class="primary" type="submit">Verify</button></div></form><div id="verify-result" class="result" aria-live="polite"></div></section>
+<section class="admin" id="admin"><div class="section-head"><div><p class="eyebrow">ISSUER CONSOLE</p><h2>Certificate management</h2><p class="muted">Sign in with an authorised issuer account to create or revoke credentials.</p></div><span class="secure-tag">ADMIN ACCESS ONLY</span></div>
+<div id="auth-panel" class="panel"><form id="login-form" class="login-form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in</button></form><p id="auth-message" class="muted" aria-live="polite">Issuer authentication is provided by Firebase Authentication.</p></div>
+<div id="dashboard" hidden><div class="panel"><div class="section-head"><div><p class="eyebrow">NEW CREDENTIAL</p><h3>Issue a certificate</h3></div><button id="signout" class="secondary" type="button">Sign out</button></div><form id="issue-form" class="issue-grid"><label>Recipient full name<input id="recipient" maxlength="100" required></label><label>Recipient email (optional)<input id="recipient-email" type="email" maxlength="160"></label><label>Course / achievement title<input id="course" maxlength="140" required></label><label>Issuer / organisation<input id="issuer" maxlength="120" value="Krish Raut" required></label><label>Issue date<input id="issue-date" type="date" required></label><label>Expiry date (optional)<input id="expiry-date" type="date"></label><label class="wide">Description (optional)<textarea id="description" maxlength="500" rows="3"></textarea></label><button class="primary wide" type="submit">Issue certificate & generate PDF</button></form><p id="issue-message" class="muted" aria-live="polite"></p></div><div class="panel"><div class="section-head"><h3>Issued certificates</h3><button id="refresh" class="secondary" type="button">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Recipient</th><th>Certificate</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="certificate-list"><tr><td colspan="5">Sign in to view issuer records.</td></tr></tbody></table></div></div></div>
+</section>
+</main>
+<footer><span>© <span id="year"></span> Krish Raut · Certificate Portal</span><span>Certificates are issuer records, not automatic accreditation.</span></footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="./firebase-config.js"></script><script src="./app.js"></script>
+</body></html>
