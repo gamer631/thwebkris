@@ -3,3 +3,27 @@
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 22px;background:#0c0f19;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.hero{padding:72px 0 52px}}
 @media(max-width:560px){.wrap{width:calc(100% - 30px)}.grid{grid-template-columns:1fr}.section{padding:48px 0}.card{padding:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Clean, softly light visual theme */
+:root{color-scheme:light;--bg:#f5f7fb;--surface:#fff;--surface2:#eef1f7;--text:#202536;--muted:#626b7d;--line:rgba(29,39,61,.12);--violet:#7660d9;--cyan:#168d99}
+body{background:radial-gradient(ellipse at 10% 0%,rgba(118,96,217,.09),transparent 36%),radial-gradient(ellipse at 92% 35%,rgba(22,141,153,.07),transparent 32%),var(--bg);color:var(--text)}
+a:hover{color:#168d99}
+.header{background:rgba(255,255,255,.88);border-bottom:1px solid rgba(29,39,61,.1)}
+.navlinks a{color:#50596b}.navlinks a[aria-current=page],.navlinks a:hover{color:#202536}
+.menu{background:#fff;color:#202536;border-color:var(--line)}
+.button{background:linear-gradient(115deg,#9b8be9,#72cbd0);color:#17202d}
+.button:hover{color:#17202d}
+.button.secondary{background:#fff;color:#30394b;border-color:var(--line)}
+.lead{color:#505a6d}.muted{color:#667085}
+.card{background:rgba(255,255,255,.88);border:1px solid rgba(29,39,61,.1);box-shadow:0 8px 28px rgba(31,42,68,.045)}
+.card p{color:#667085}
+.iconbox{background:rgba(118,96,217,.1);color:#168d99}
+.tag{color:#515b70;border-color:rgba(29,39,61,.15);background:rgba(255,255,255,.65)}
+.prose p,.prose li{color:#5f6879}
+.notice{border:1px solid rgba(22,141,153,.2);background:rgba(255,255,255,.82);color:#273144}
+.footer{border-top:1px solid rgba(29,39,61,.1);color:#667085}
+.contactlinks a{border-color:rgba(29,39,61,.14);background:rgba(255,255,255,.7)}
+.field label{color:#3c4659}
+.field input,.field textarea{border-color:rgba(29,39,61,.17);background:#fff;color:#202536}
+.skip{background:#202536;color:#fff}
+@media(max-width:800px){.navlinks.open{background:#fff;border-bottom:1px solid rgba(29,39,61,.1)}}
