@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /certificates/{certificateId} {
+      // All reads and writes go through callable Cloud Functions.
+      // Public verification exposes a deliberately limited set of fields.
+      allow read, write: if false;
+    }
+  }
+}
