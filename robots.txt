@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gamer631.github.io/thwebkris/sitemap.xml
